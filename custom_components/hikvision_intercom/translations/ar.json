@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "وحدة باب Hikvision",
+        "description": "بيانات الدخول الخاصة بوحدة الباب نفسها، وهي التي تستخدمها في صفحتها على المتصفح.",
+        "data": {
+          "host": "عنوان IP",
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور",
+          "name": "الاسم"
+        }
+      },
+      "reauth_confirm": {
+        "title": "دخول وحدة الباب",
+        "description": "وحدة الباب على {host} لم تعد تقبل بيانات الدخول المحفوظة.",
+        "data": {
+          "username": "اسم المستخدم",
+          "password": "كلمة المرور"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "تعذر الوصول إلى وحدة الباب على هذا العنوان.",
+      "invalid_auth": "اسم المستخدم أو كلمة المرور غير صحيحة. Hikvision تقفل الدخول بعد محاولات خاطئة قليلة، فتأكد منها قبل المحاولة مرة أخرى."
+    },
+    "abort": {
+      "already_configured": "وحدة الباب هذه مضافة مسبقًا.",
+      "reauth_successful": "تم تحديث بيانات الدخول."
+    }
+  },
+  "entity": {
+    "button": {
+      "open_door": { "name": "فتح الباب" },
+      "open_door_n": { "name": "فتح الباب {door}" },
+      "end_call": { "name": "إنهاء المكالمة" }
+    },
+    "binary_sensor": {
+      "ringing": { "name": "يرن" }
+    },
+    "sensor": {
+      "call_state": {
+        "name": "حالة المكالمة",
+        "state": {
+          "idle": "خاملة",
+          "ringing": "يرن",
+          "on_call": "في مكالمة"
+        }
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "الجرس",
+        "state_attributes": {
+          "event_type": {
+            "state": { "ring": "رنين" }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "isapi_request": {
+      "name": "طلب ISAPI",
+      "description": "للمدير فقط. يرسل طلب ISAPI مباشرًا إلى وحدة الباب ويعيد الرد.",
+      "fields": {
+        "config_entry_id": { "name": "وحدة الباب", "description": "مطلوب فقط عند وجود أكثر من وحدة." },
+        "method": { "name": "الطريقة", "description": "طريقة HTTP." },
+        "path": { "name": "المسار", "description": "يبدأ بـ /ISAPI/." },
+        "body": { "name": "المحتوى", "description": "محتوى الطلب في PUT أو POST." },
+        "content_type": { "name": "نوع المحتوى", "description": "مثل application/xml أو application/json." }
+      }
+    }
+  }
+}

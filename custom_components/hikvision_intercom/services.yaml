@@ -1,0 +1,28 @@
+isapi_request:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: hikvision_intercom
+    method:
+      required: false
+      default: GET
+      selector:
+        select:
+          options: [GET, PUT, POST, DELETE]
+    path:
+      required: true
+      example: /ISAPI/System/deviceInfo
+      selector:
+        text:
+    body:
+      required: false
+      selector:
+        text:
+          multiline: true
+    content_type:
+      required: false
+      example: application/xml
+      selector:
+        text:

@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hikvision door station",
+        "description": "The door station's own login, the one you use on its web page.",
+        "data": {
+          "host": "IP address",
+          "username": "Username",
+          "password": "Password",
+          "name": "Name"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Door station login",
+        "description": "The door station at {host} no longer accepts the saved login.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Can't reach the door station at that address.",
+      "invalid_auth": "Wrong username or password. Hikvision locks the login after a few wrong tries, so check it before trying again."
+    },
+    "abort": {
+      "already_configured": "This door station is already set up.",
+      "reauth_successful": "Login updated."
+    }
+  },
+  "entity": {
+    "button": {
+      "open_door": { "name": "Open door" },
+      "open_door_n": { "name": "Open door {door}" },
+      "end_call": { "name": "End call" }
+    },
+    "binary_sensor": {
+      "ringing": { "name": "Ringing" }
+    },
+    "sensor": {
+      "call_state": {
+        "name": "Call state",
+        "state": {
+          "idle": "Idle",
+          "ringing": "Ringing",
+          "on_call": "On call"
+        }
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Doorbell",
+        "state_attributes": {
+          "event_type": {
+            "state": { "ring": "Ring" }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "isapi_request": {
+      "name": "ISAPI request",
+      "description": "Admin only. Sends a raw ISAPI request to the door station and returns the reply.",
+      "fields": {
+        "config_entry_id": { "name": "Door station", "description": "Needed only when there is more than one." },
+        "method": { "name": "Method", "description": "HTTP method." },
+        "path": { "name": "Path", "description": "Starts with /ISAPI/." },
+        "body": { "name": "Body", "description": "Request body for PUT or POST." },
+        "content_type": { "name": "Content type", "description": "For example application/xml or application/json." }
+      }
+    }
+  }
+}
