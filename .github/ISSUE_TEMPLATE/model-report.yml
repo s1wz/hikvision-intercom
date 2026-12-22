@@ -1,0 +1,40 @@
+name: Model report
+description: Tell us whether your door station works, or what doesn't.
+title: "Model: "
+body:
+  - type: markdown
+    attributes:
+      value: Please remove passwords, serial numbers and public IP addresses before you post.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: DS-KV6124-WBE1
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+      placeholder: V3.9.0
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Live view
+        - label: Ringing
+        - label: Open door
+        - label: End call
+  - type: textarea
+    id: notes
+    attributes:
+      label: What doesn't work, and any errors from the log

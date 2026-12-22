@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-import httpx
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
@@ -28,7 +27,7 @@ from homeassistant.exceptions import (
     Unauthorized,
 )
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.httpx_client import create_async_httpx_client
+from homeassistant.helpers.httpx_client import get_async_client
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -98,7 +97,6 @@ class CallCoordinator(DataUpdateCoordinator[str]):
 @dataclass
 class IntercomData:
     api: IsapiClient
-    http: httpx.AsyncClient
     info: dict[str, str]
     doors: int
     coordinator: CallCoordinator | None
@@ -146,9 +144,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: IntercomConfigEntry) -> bool:
-    http = create_async_httpx_client(hass, verify_ssl=False, auto_cleanup=False)
     api = IsapiClient(
-        http,
+        get_async_client(hass, verify_ssl=False),
         entry.data[CONF_HOST],
         entry.data.get(CONF_PORT, DEFAULT_PORT),
         entry.data[CONF_USERNAME],
@@ -157,10 +154,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: IntercomConfigEntry) -> 
     try:
         info = await api.device_info()
     except IsapiAuthError as err:
-        await http.aclose()
         raise ConfigEntryAuthFailed(str(err)) from err
     except IsapiError as err:
-        await http.aclose()
         raise ConfigEntryNotReady(str(err)) from err
 
     doors = await api.door_count()
@@ -172,16 +167,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: IntercomConfigEntry) -> 
         LOGGER.info("%s has no callStatus; ring state will not be shown", entry.title)
         coordinator = None
     except IsapiAuthError as err:
-        await http.aclose()
         raise ConfigEntryAuthFailed(str(err)) from err
     except IsapiError:
         pass  # transient; the coordinator retries
     if coordinator is not None:
         await coordinator.async_refresh()
 
-    entry.runtime_data = IntercomData(api=api, http=http, info=info, doors=doors, coordinator=coordinator)
+    entry.runtime_data = IntercomData(api=api, info=info, doors=doors, coordinator=coordinator)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    entry.async_on_unload(http.aclose)
     return True
 
 

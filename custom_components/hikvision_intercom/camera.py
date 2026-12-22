@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
 from urllib.parse import quote
 
 from homeassistant.components.camera import Camera, CameraEntityFeature
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import IntercomConfigEntry
 from .api import IsapiError
 from .const import CONF_RTSP_PORT, DEFAULT_RTSP_PORT, LOGGER
 from .entity import device_info, unique_id
+
+if TYPE_CHECKING:
+    # Added in Home Assistant 2025.3, and only needed for the annotations
+    from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 
 async def async_setup_entry(
