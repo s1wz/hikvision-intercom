@@ -1,6 +1,9 @@
 {
   "domain": "hikvision_intercom",
   "name": "Hikvision Intercom",
+  "categories": [
+    "security_safety.doorbells_intercoms"
+  ],
   "codeowners": [
     "@s1wz"
   ],
