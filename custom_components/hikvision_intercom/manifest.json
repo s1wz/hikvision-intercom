@@ -1,11 +1,15 @@
 {
   "domain": "hikvision_intercom",
   "name": "Hikvision Intercom",
-  "codeowners": [],
+  "codeowners": [
+    "@s1wz"
+  ],
   "config_flow": true,
   "dependencies": [],
+  "documentation": "https://github.com/s1wz/hikvision-intercom",
   "integration_type": "device",
   "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/s1wz/hikvision-intercom/issues",
   "requirements": [],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
